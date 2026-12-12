@@ -28,7 +28,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y po4a asciidoctor
 
       - name: Install BookBabel
-        run: cargo install --git https://github.com/alexpozdnyakof/bookbabel --tag v0.5.1 --locked --force
+        run: cargo install --git https://github.com/alexpozdnyakof/bookbabel --tag v0.5.2 --locked --force
 
       - name: Build translations
         run: |
@@ -47,20 +47,19 @@ jobs:
             bookbabel build --src . --po-dir po --lang "$lang" --out "site/$lang" --format asciidoc
           done
           if [ -f site/ru/index.html ]; then
-            cat > site/index.html <<'EOF'
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./ru/">
-  <link rel="canonical" href="https://alexpozdnyakof.github.io/mastering-bitcoin-ru/ru/">
-  <title>Mastering Bitcoin — 3-е издание на русском</title>
-</head>
-<body>
-  <p><a href="./ru/">Читать Mastering Bitcoin (3-е издание) на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-bitcoin-ru">GitHub</a></p>
-</body>
-</html>
-EOF
+            printf '%s\n' \
+              '<!DOCTYPE html>' \
+              '<html lang="ru">' \
+              '<head>' \
+              '  <meta charset="utf-8">' \
+              '  <meta http-equiv="refresh" content="0; url=./ru/">' \
+              '  <link rel="canonical" href="https://alexpozdnyakof.github.io/mastering-bitcoin-ru/ru/">' \
+              '  <title>Mastering Bitcoin — 3-е издание на русском</title>' \
+              '</head>' \
+              '<body>' \
+              '  <p><a href="./ru/">Читать Mastering Bitcoin (3-е издание) на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-bitcoin-ru">GitHub</a></p>' \
+              '</body>' \
+              '</html>' > site/index.html
           fi
 
       - name: Setup Pages
