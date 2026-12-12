@@ -54,11 +54,11 @@ jobs:
               '<head>' \
               '  <meta charset="utf-8">' \
               '  <meta http-equiv="refresh" content="0; url=./ru/">' \
-              '  <link rel="canonical" href="https://alexpozdnyakof.github.io/mastering-bitcoin-ru/ru/">' \
+              '  <link rel="canonical" href="https://alexpozdnyakof.github.io/mastering-bitcoin/ru/">' \
               '  <title>Mastering Bitcoin — 3-е издание на русском</title>' \
               '</head>' \
               '<body>' \
-              '  <p><a href="./ru/">Читать Mastering Bitcoin (3-е издание) на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-bitcoin-ru">GitHub</a></p>' \
+              '  <p><a href="./ru/">Читать Mastering Bitcoin (3-е издание) на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-bitcoin">GitHub</a></p>' \
               '</body>' \
               '</html>' > site/index.html
           fi
