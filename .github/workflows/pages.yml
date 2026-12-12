@@ -46,6 +46,22 @@ jobs:
             fi
             bookbabel build --src . --po-dir po --lang "$lang" --out "site/$lang" --format asciidoc
           done
+          if [ -f site/ru/index.html ]; then
+            cat > site/index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=./ru/">
+  <link rel="canonical" href="https://alexpozdnyakof.github.io/mastering-bitcoin-ru/ru/">
+  <title>Mastering Bitcoin — 3-е издание на русском</title>
+</head>
+<body>
+  <p><a href="./ru/">Читать Mastering Bitcoin (3-е издание) на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-bitcoin-ru">GitHub</a></p>
+</body>
+</html>
+EOF
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
