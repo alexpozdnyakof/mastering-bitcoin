@@ -28,7 +28,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y po4a asciidoctor
 
       - name: Install BookBabel
-        run: cargo install --git https://github.com/alexpozdnyakof/bookbabel --tag v0.5.2 --locked --force
+        run: cargo install --git https://github.com/alexpozdnyakof/bookbabel --tag v0.5.3 --locked --force
 
       - name: Build translations
         run: |
